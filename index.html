@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THPT Phạm Hồng Thái — Cổng Thông Tin Vũ Trụ (1976–2026)</title>
+  <meta name="description" content="Cổng Thông Tin Vũ Trụ Trường THPT Phạm Hồng Thái: bản đồ chòm sao, thư viện ảnh, 16 CLB, thời khóa biểu và tin tức tuyển sinh năm học 2026–2027." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="THPT Phạm Hồng Thái — Cổng Thông Tin Vũ Trụ (1976–2026)" />
+  <meta property="og:description" content="Năm chuyên trang, 30 album ảnh và một bản đồ sao tương tác của Trường THPT Phạm Hồng Thái." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="home">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="section-eyebrow" data-i18n="hero.eyebrow">1976 – 2026 • Nửa thế kỷ Dệt ước mơ</span>
+            <h1 class="hero-title">
+              <span data-i18n="hero.title">Khám phá Vũ trụ Tri thức</span>
+              <span class="gradient-text" data-i18n="hero.titleHighlight">THPT Phạm Hồng Thái</span>
+            </h1>
+            <p class="hero-desc" data-i18n="hero.desc">
+              Không gian số kết nối truyền thống 50 năm tại số 1 Nguyễn Văn Ngọc với 53 tập thể lớp, 99 thầy cô, hệ sinh thái 16 câu lạc bộ và thời khóa biểu trực tuyến năm học 2026–2027.
+            </p>
+            <div class="hero-actions">
+              <a href="stars.html" class="btn btn-primary" data-i18n="hero.ctaSky">Mở Bản đồ Chòm sao</a>
+              <a href="schedule.html" class="btn btn-secondary" data-i18n="hero.ctaSchedule">Tra cứu Thời khóa biểu</a>
+              <div class="hero-actions-ghost">
+                <a href="stars.html" class="btn btn-ghost" data-i18n="hero.ctaQuiz">Trắc nghiệm Chòm sao</a>
+                <a href="game.html" class="btn btn-ghost" data-i18n="hero.ctaGame">Trò chơi tinh hà</a>
+              </div>
+            </div>
+            <div class="stats-strip">
+              <div class="stat-box"><div class="stat-value" data-count-up="50">50</div><div class="stat-label" data-i18n="hero.statYears">Năm truyền thống</div></div>
+              <div class="stat-box"><div class="stat-value" data-count-up="53">53</div><div class="stat-label" data-i18n="hero.statClasses">Lớp (26 sáng / 27 chiều)</div></div>
+              <div class="stat-box"><div class="stat-value" data-count-up="99">99</div><div class="stat-label" data-i18n="hero.statTeachers">Giáo viên</div></div>
+              <div class="stat-box"><div class="stat-value" data-count-up="16">16</div><div class="stat-label" data-i18n="hero.statClubs">Câu lạc bộ trường</div></div>
+            </div>
+          </div>
+
+          <aside class="card hero-spotlight" data-reveal>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <h2 style="font-size:1.15rem;margin:0;" data-i18n="hero.spotlightTitle">Tín hiệu nổi bật từ Trạm Phạm Hồng Thái</h2>
+              <span class="badge badge-accent" data-i18n="hero.spotlightBadge">Cập nhật HK1 2026–2027</span>
+            </div>
+            <div id="hero-spotlight-list" class="spotlight-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-section" aria-labelledby="explore-title">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <div>
+              <span class="section-eyebrow" data-i18n="home.exploreEyebrow">Cổng vào các chuyên trang</span>
+              <h2 id="explore-title" data-i18n="home.exploreTitle">Chọn một vùng trời để khám phá</h2>
+            </div>
+            <p data-i18n="home.exploreSubtitle">Thông tin được chia theo chủ đề giúp bạn tìm thấy điều mình cần nhanh hơn, không còn phải cuộn một trang dài.</p>
+          </div>
+
+          <div class="explore-grid">
+            <a class="explore-card" href="stars.html" data-reveal>
+              <span class="explore-card-icon" aria-hidden="true">🔭</span>
+              <span class="explore-card-title" data-i18n="home.card.stars">Bản đồ sao</span>
+              <span class="explore-card-desc" data-i18n="home.desc.stars">Chòm sao tương tác, quỹ đạo kỷ niệm và quiz thiên hà.</span>
+              <span class="explore-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="explore-card" href="about.html" data-reveal>
+              <span class="explore-card-icon" aria-hidden="true">🏛️</span>
+              <span class="explore-card-title" data-i18n="home.card.about">Nhà trường</span>
+              <span class="explore-card-desc" data-i18n="home.desc.about">Lịch sử 50 năm, sứ mệnh, thành tích và khuôn viên.</span>
+              <span class="explore-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="explore-card" href="gallery.html" data-reveal>
+              <span class="explore-card-icon" aria-hidden="true">🖼️</span>
+              <span class="explore-card-title" data-i18n="home.card.gallery">Diện mạo PHT</span>
+              <span class="explore-card-desc" data-i18n="home.desc.gallery">30 album, hơn 500 khoảnh khắc đời sống học đường.</span>
+              <span class="explore-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="explore-card" href="clubs.html" data-reveal>
+              <span class="explore-card-icon" aria-hidden="true">⭐</span>
+              <span class="explore-card-title" data-i18n="home.card.clubs">16 Câu lạc bộ</span>
+              <span class="explore-card-desc" data-i18n="home.desc.clubs">Từ bóng đá đến Robocon, tìm nơi thuộc về của bạn.</span>
+              <span class="explore-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="explore-card" href="schedule.html" data-reveal>
+              <span class="explore-card-icon" aria-hidden="true">📅</span>
+              <span class="explore-card-title" data-i18n="home.card.schedule">Thời khóa biểu</span>
+              <span class="explore-card-desc" data-i18n="home.desc.schedule">Tra cứu TKB HK1 2026–2027 theo lớp hoặc giáo viên.</span>
+              <span class="explore-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="explore-card" href="news.html" data-reveal>
+              <span class="explore-card-icon" aria-hidden="true">📰</span>
+              <span class="explore-card-title" data-i18n="home.card.news">Tin tức &amp; Tuyển sinh</span>
+              <span class="explore-card-desc" data-i18n="home.desc.news">Thông báo mới, văn bản và cẩm nang nhập học K51.</span>
+              <span class="explore-card-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="explore-more" data-reveal>
+            <a class="btn btn-secondary btn-sm" href="visit.html" data-i18n="home.visitLink">Ghé thăm &amp; liên hệ</a>
+            <a class="btn btn-ghost btn-sm" href="game.html" data-i18n="home.gameLink">Trò chơi Lật thẻ Tinh hà</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="common.moments">Khoảnh khắc từ Trạm</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="home" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <div id="pht-auth-slot"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/schoolData.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

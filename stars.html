@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản đồ Chòm sao — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="Bản đồ chòm sao tương tác, quỹ đạo kỷ niệm và quiz thiên hà của Trường THPT Phạm Hồng Thái — một chuyên trang của Cổng Thông Tin Vũ trụ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Bản đồ Chòm sao — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="Khám phá 16 chòm sao CLB, thả ngôi sao kỷ niệm và tìm chòm sao hợp với bạn." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="stars">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <a class="page-back" href="index.html" data-i18n="common.backHome">← Về Trạm Phạm Hồng Thái</a>
+          <span class="section-eyebrow" data-i18n="page.stars.eyebrow">Trạm quan sát tương tác</span>
+          <h1 class="page-title" data-i18n="page.stars.title">Bản đồ Chòm sao &amp; Quỹ đạo Kỷ niệm</h1>
+          <p class="page-subtitle" data-i18n="page.stars.subtitle">Bấm vào từng chòm sao để khám phá truyền thuyết, câu lạc bộ tương ứng hoặc gửi một ngôi sao kỷ niệm lên quỹ đạo chung.</p>
+          <div class="page-badges">
+            <span class="badge badge-accent">16 chòm sao</span>
+            <span class="badge">Hộp thư Tinh hà</span>
+            <span class="badge">Quiz thiên hà</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="constellations" class="section" aria-labelledby="stars-section-title">
+        <div class="container">
+          <h2 id="stars-section-title" class="page-sr-only" data-i18n="page.stars.title">Bản đồ Chòm sao &amp; Quỹ đạo Kỷ niệm</h2>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+            <div class="tabs-bar" style="margin-bottom:0;">
+              <button type="button" class="tab-btn active" data-hub-tab="map" data-i18n="constellations.tabMap">Bản đồ Chòm sao</button>
+              <button type="button" class="tab-btn" data-hub-tab="orbit" data-i18n="constellations.tabOrbit">Quỹ đạo Kỷ niệm</button>
+            </div>
+            <button type="button" id="open-quiz-btn" class="btn btn-secondary btn-sm" data-i18n="constellations.openQuiz">Chòm sao nào hợp với bạn?</button>
+          </div>
+
+          <div class="tab-panel active" data-hub-panel="map">
+            <div class="constellation-layout">
+              <div class="sky-stage">
+                <div id="constellation-pills" class="constellation-pills"></div>
+                <svg id="constellation-svg" class="sky-svg" viewBox="0 0 600 400" role="group" aria-label="Interactive School Constellation Map" data-i18n-aria="sky.mapLabel"></svg>
+                <div class="sky-zoom" role="group" aria-label="Thu phóng bản đồ sao" data-i18n-aria="sky.zoomGroup" title="Thu phóng bản đồ sao" data-i18n-title="sky.zoomGroup">
+                  <button type="button" class="sky-zoom-btn" id="sky-zoom-out" aria-label="Thu nhỏ bản đồ sao" data-i18n-aria="sky.zoomOut" title="Thu nhỏ" data-i18n-title="sky.zoomOut"><span aria-hidden="true">−</span></button>
+                  <button type="button" class="sky-zoom-btn sky-zoom-level" id="sky-zoom-reset" aria-label="Đặt lại tỉ lệ 100%" title="Đặt lại 100%">100%</button>
+                  <button type="button" class="sky-zoom-btn" id="sky-zoom-in" aria-label="Phóng to bản đồ sao" data-i18n-aria="sky.zoomIn" title="Phóng to" data-i18n-title="sky.zoomIn"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+              <div id="constellation-detail" class="card"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-hub-panel="orbit">
+            <div class="orbit-grid">
+              <form id="orbit-form" class="card form-grid">
+                <div>
+                  <h3 style="margin-bottom:0.3rem;" data-i18n="orbit.formTitle">Thả ngôi sao vào Hộp thư Tinh hà</h3>
+                  <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;" data-i18n="orbit.formHint"></p>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin:0;" data-i18n="orbit.loginPrompt"></p>
+                <div class="field-group">
+                  <label class="field-label" for="orbit-author" data-i18n="orbit.authorLabel">Người gửi</label>
+                  <input id="orbit-author" class="input-control" placeholder="Phàm Ái Thương (12A3)" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="orbit-constellation" data-i18n="orbit.constellationLabel">Chòm sao gắn kèm</label>
+                  <select id="orbit-constellation" class="input-control"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="orbit-message" data-i18n="orbit.messageLabel">Lời nhắn / Mục tiêu năm học</label>
+                  <textarea id="orbit-message" rows="3" class="input-control" data-i18n-placeholder="orbit.messagePlaceholder" placeholder="Ví dụ: Chúc 12A3 luôn hạnh phúc với con đường mà mình đã chọn!"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="orbit.submitBtn">Phóng ngôi sao lên quỹ đạo</button>
+              </form>
+
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+                  <h3 style="margin:0;" data-i18n="orbit.skyTitle">Bầu trời Ngôi sao Kỷ niệm</h3>
+                  <span id="orbit-backend-status" class="status-pill"></span>
+                </div>
+                <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 0.75rem;" data-i18n="orbit.visualSkyHint"></p>
+                <div id="orbit-visual-sky" class="orbit-visual-sky" aria-label="Memory Orbit Sky"></div>
+                <div id="orbit-sky" class="orbit-sky"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.stars.photoTitle">Bầu trời PHT qua ống kính</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="stars" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <div id="quiz-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="quiz-modal-title" style="margin:0;" data-i18n="quiz.title">Trắc nghiệm: Chòm sao của bạn ở trường</h3>
+        <button type="button" id="close-quiz-modal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="quiz-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="club-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="club-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="club-modal-title" style="margin:0;">Câu lạc bộ</h3>
+        <button type="button" id="close-club-modal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="club-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="pht-auth-slot"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/data/schoolData.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/constellation.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

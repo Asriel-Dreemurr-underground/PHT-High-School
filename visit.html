@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liên hệ & Ghé thăm — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="Địa chỉ, điện thoại, email, bản đồ và đồng hồ trực tuyến của Trường THPT Phạm Hồng Thái — số 1 phố Nguyễn Văn Ngọc, phường Giảng Võ, Hà Nội." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Liên hệ & Ghé thăm — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="Ghé thăm Trạm Phạm Hồng Thái: bản đồ, giờ Hà Nội và thông tin liên hệ chính thức." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="visit">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <a class="page-back" href="index.html" data-i18n="common.backHome">← Về Trạm Phạm Hồng Thái</a>
+          <span class="section-eyebrow" data-i18n="page.visit.eyebrow">Liên hệ &amp; định vị</span>
+          <h1 class="page-title" data-i18n="page.visit.title">Ghé thăm Trạm Phạm Hồng Thái</h1>
+          <p class="page-subtitle" data-i18n="page.visit.subtitle">Số 1 phố Nguyễn Văn Ngọc, phường Giảng Võ, Hà Nội — nơi những hành trình 1000 ngày bắt đầu.</p>
+          <div class="page-badges">
+            <span class="badge badge-accent">GMT+7</span>
+            <span class="badge">Google Maps</span>
+            <span class="badge">Ba Đình • Hà Nội</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" class="section" aria-labelledby="visit-section-title">
+        <div class="container">
+          <h2 id="visit-section-title" class="page-sr-only" data-i18n="page.visit.title">Ghé thăm Trạm Phạm Hồng Thái</h2>
+          <div class="visit-grid">
+            <article class="card station-clock" data-reveal>
+              <div class="station-clock-top">
+                <span class="station-live">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span data-i18n="visit.clockLive">Đang trực tuyến</span>
+                </span>
+                <span class="station-zone" data-i18n="visit.clockZone">Giờ Hà Nội · GMT+7</span>
+              </div>
+              <div class="station-time" id="station-time" role="timer" aria-live="off" data-i18n-aria="visit.clockAria">
+                <span class="time-part" id="station-hours">00</span>
+                <span class="time-sep" aria-hidden="true">:</span>
+                <span class="time-part" id="station-minutes">00</span>
+                <span class="time-sep" aria-hidden="true">:</span>
+                <span class="time-part time-seconds" id="station-seconds">00</span>
+              </div>
+              <p class="station-date" id="station-date">—</p>
+              <p class="station-note" data-i18n="visit.clockNote"></p>
+            </article>
+
+            <article class="card station-map" data-reveal>
+              <div class="station-map-head">
+                <h3 data-i18n="visit.mapTitle">Bản đồ Trường</h3>
+                <span class="badge badge-accent" data-i18n="visit.mapBadge">Google Maps</span>
+              </div>
+              <p class="station-address">
+                <svg class="address-pin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.6" />
+                </svg>
+                <span data-i18n="visit.address">Số 1 Nguyễn Văn Ngọc, Cống Vị, Ba Đình, Hà Nội</span>
+              </p>
+              <div class="map-frame">
+                <iframe
+                  id="school-map"
+                  src="https://www.google.com/maps?q=Trường%20THPT%20Phạm%20Hồng%20Thái%2C%201%20Nguyễn%20Văn%20Ngọc%2C%20Giảng%20Võ%2C%20Hà%20Nội&amp;z=16&amp;hl=vi&amp;output=embed"
+                  title="Bản đồ Trường THPT Phạm Hồng Thái — Số 1 phố Nguyễn Văn Ngọc, phường Giảng Võ, Hà Nội"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="map-actions">
+                <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Trường%20THPT%20Phạm%20Hồng%20Thái%2C%201%20Nguyễn%20Văn%20Ngọc%2C%20Giảng%20Võ%2C%20Hà%20Nội" target="_blank" rel="noopener noreferrer" data-i18n="visit.directions">Chỉ đường</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Trường%20THPT%20Phạm%20Hồng%20Thái%2C%201%20Nguyễn%20Văn%20Ngọc%2C%20Giảng%20Võ%2C%20Hà%20Nội" target="_blank" rel="noopener noreferrer" data-i18n="visit.openMap">Mở Google Maps</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.visit.contactTitle">Thông tin liên hệ chính thức</h2>
+            <p data-i18n="page.visit.feedbackText">Góp ý, phản hồi hoặc cần hỗ trợ? Nhà trường cung cấp biểu mẫu liên hệ trực tuyến trên cổng thông tin điện tử.</p>
+          </div>
+          <div class="content-grid">
+            <article class="content-card" data-reveal>
+              <h3 data-i18n="footer.contactTitle">Thông tin liên hệ</h3>
+              <ul class="contact-list">
+                <li><strong data-i18n="footer.contactSchool">Trường THPT Phạm Hồng Thái</strong></li>
+                <li><strong data-i18n="footer.emailLabel">Email:</strong> <a href="mailto:c3phamhongthai@hanoiedu.vn">c3phamhongthai@hanoiedu.vn</a></li>
+                <li><strong data-i18n="page.visit.phoneLabel">Điện thoại:</strong> <a href="tel:02438328107">02438.328.107</a></li>
+                <li><strong data-i18n="page.visit.principalLabel">Hiệu trưởng:</strong> Nguyễn Hồng Sơn</li>
+                <li><strong data-i18n="footer.addressLabel">Địa chỉ:</strong> <span data-i18n="footer.contactAddress">Số 1 phố Nguyễn Văn Ngọc, phường Giảng Võ, Hà Nội</span></li>
+              </ul>
+              <p style="margin:0.8rem 0 0;"><a class="btn btn-secondary btn-sm" href="https://c3phamhongthai.edu.vn/vi/contact/" target="_blank" rel="noopener noreferrer" data-i18n="page.visit.feedbackLink">Gửi phản hồi trên cổng trường</a></p>
+            </article>
+            <article class="content-card" data-reveal>
+              <h3 data-i18n="page.visit.socialTitle">Kết nối với Nhà trường</h3>
+              <ul class="contact-list">
+                <li><a href="https://www.facebook.com/c3phamhongthai/" target="_blank" rel="noopener noreferrer" data-i18n="page.visit.facebook">Facebook Trường THPT Phạm Hồng Thái</a></li>
+                <li><a href="https://www.youtube.com/@c3ttphamhongthai" target="_blank" rel="noopener noreferrer" data-i18n="page.visit.youtube">YouTube c3ttphamhongthai</a></li>
+                <li><a href="http://thptphamhongthai.thuvien.edu.vn" target="_blank" rel="noopener noreferrer">thptphamhongthai.thuvien.edu.vn</a></li>
+              </ul>
+              <div class="social-row">
+                <a class="btn btn-ghost btn-sm" href="about.html" data-i18n="nav.about">Nhà trường</a>
+                <a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="nav.gallery">Diện mạo</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.visit.photoTitle">Trạm PHT trên bản đồ ảnh</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="visit" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <div id="pht-auth-slot"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/data/schoolData.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

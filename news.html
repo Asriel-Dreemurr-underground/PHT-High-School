@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin tức & Tuyển sinh — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="Thông báo mới nhất, văn bản pháp quy, tuyển sinh K51 2026–2027 và tin vui Happy School 2026 của Trường THPT Phạm Hồng Thái." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Tin tức & Tuyển sinh — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="Cập nhật điểm trúng tuyển, nhập học K51, kế hoạch tuyển sinh và các giải thưởng Happy School 2026." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="news">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <a class="page-back" href="index.html" data-i18n="common.backHome">← Về Trạm Phạm Hồng Thái</a>
+          <span class="section-eyebrow" data-i18n="page.news.eyebrow">Thông báo &amp; văn bản</span>
+          <h1 class="page-title" data-i18n="page.news.title">Tin tức Nhà trường &amp; Tuyển sinh</h1>
+          <p class="page-subtitle" data-i18n="page.news.subtitle">Cập nhật các thông báo mới nhất, văn bản pháp quy và những thông tin cần thiết cho học sinh, phụ huynh cùng các thế hệ K51.</p>
+          <div class="page-badges">
+            <span class="badge badge-accent">K51 • 2026–2027</span>
+            <span class="badge">Happy School 2026</span>
+            <span class="badge">Văn bản mới</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="news" class="section" aria-labelledby="news-section-title">
+        <div class="container">
+          <h2 id="news-section-title" class="page-sr-only" data-i18n="page.news.title">Tin tức Nhà trường &amp; Tuyển sinh</h2>
+          <div class="news-grid">
+            <div id="news-list" class="news-list"></div>
+            <aside class="card" style="align-self:start;" data-reveal>
+              <h3 style="margin-bottom:1rem;" data-i18n="news.docsTitle">Văn bản &amp; Kế hoạch mới</h3>
+              <div id="docs-list" class="doc-list"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.news.admissionTitle">Tuyển sinh 2026–2027 • K51</h2>
+            <p data-i18n="page.news.admissionText">Trường đã công bố điểm trúng tuyển, danh sách xếp lớp tạm thời khối 10 và hướng dẫn nhập học cho khóa K51.</p>
+          </div>
+          <div class="content-grid">
+            <article class="content-card" data-reveal>
+              <h3>K51</h3>
+              <ul class="notice-list">
+                <li data-i18n="page.news.a26_1">Điểm trúng tuyển: 24,00 • NV2: 24,50 • NV3: 25,00</li>
+                <li data-i18n="page.news.a26_2">Danh sách xếp lớp tạm thời khối 10 (04/08/2026)</li>
+                <li data-i18n="page.news.a26_3">Hướng dẫn nhập học và chào đón học sinh K51</li>
+              </ul>
+            </article>
+            <article class="content-card" data-reveal>
+              <h3 data-i18n="page.news.admission2025Title">Kế hoạch tuyển sinh 2025–2026</h3>
+              <ul class="notice-list">
+                <li data-i18n="page.news.a25_1">Dự kiến 15 lớp / 675 học sinh</li>
+                <li data-i18n="page.news.a25_2">3 tổ hợp môn</li>
+                <li data-i18n="page.news.a25_3">Liên kết IELTS với Trung tâm Atlantic: 2 lớp dạy IELTS</li>
+              </ul>
+            </article>
+          </div>
+          <div class="anniversary-card" data-reveal>
+            <h3 data-i18n="page.news.awardsTitle">Happy School 2026</h3>
+            <p data-i18n="page.news.awardsText">TOP 100 Trường học Hạnh phúc nhất toàn quốc, TOP 10 trường có nhiều bài viết về Trường học Hạnh phúc và TOP 10 học sinh có bài thơ ấn tượng.</p>
+            <p style="margin:0.7rem 0 0;">
+              <a class="btn btn-ghost btn-sm" href="https://c3phamhongthai.edu.vn/vi/news/tuyen-sinh/" target="_blank" rel="noopener noreferrer" data-i18n="common.onOfficialSite">Xem trên cổng trường</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.news.photoTitle">Tin vui trong ảnh</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="news" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <div id="pht-auth-slot"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/data/schoolData.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

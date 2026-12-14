@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diện mạo PHT — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="Thư viện ảnh Diện mạo PHT — dạo một vòng khuôn viên, đời sống học đường, lễ hội và những dấu ấn thành tích của Trường THPT Phạm Hồng Thái qua 30 album ảnh." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Diện mạo PHT — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="30 album, hơn 500 khoảnh khắc về khuôn viên, hoạt động và thành tích của Trường THPT Phạm Hồng Thái." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="gallery">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <!-- Gallery hero -->
+      <section class="gallery-hero">
+        <div class="container">
+          <a class="gallery-back" href="index.html">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="gallery.back">Về Trạm Phạm Hồng Thái</span>
+          </a>
+
+          <div class="gallery-hero-grid">
+            <div class="gallery-intro">
+              <span class="section-eyebrow" data-i18n="gallery.eyebrow">Thư viện hình ảnh • 1976–2026</span>
+              <h1 class="gallery-title">
+                <span data-i18n="gallery.titleLead">Diện mạo</span>
+                <span class="gradient-text" data-i18n="gallery.titleHighlight">PHT</span>
+              </h1>
+              <p class="gallery-subtitle" data-i18n="gallery.subtitle">
+                Dạo một vòng qua khuôn viên, đời sống học đường, những nghi lễ trang trọng và các dấu ấn thành tích làm nên diện mạo Trường THPT Phạm Hồng Thái.
+              </p>
+
+              <div class="gallery-stats">
+                <div class="gallery-stat">
+                  <strong id="gallery-stat-albums">30</strong>
+                  <span data-i18n="gallery.statAlbums">Album ảnh</span>
+                </div>
+                <div class="gallery-stat">
+                  <strong id="gallery-stat-photos">533</strong>
+                  <span data-i18n="gallery.statPhotos">Khoảnh khắc</span>
+                </div>
+                <div class="gallery-stat">
+                  <strong>1976–2026</strong>
+                  <span data-i18n="gallery.statYears">Chặng đường</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="gallery-feature card" aria-labelledby="gallery-feature-title">
+              <div class="gallery-feature-cover">
+                <img id="gallery-feature-img" alt="" width="500" height="350" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+                <span class="gallery-feature-fallback" id="gallery-feature-fallback" aria-hidden="true" hidden>✦</span>
+                <span class="gallery-feature-badge" data-i18n="gallery.featureBadge">Album mới nhất</span>
+              </div>
+              <div class="gallery-feature-body">
+                <h2 id="gallery-feature-title" class="gallery-feature-title">—</h2>
+                <p id="gallery-feature-meta" class="gallery-feature-meta"></p>
+                <button type="button" id="gallery-feature-open" class="btn btn-primary btn-sm" data-i18n="gallery.featureCta">Xem album mới nhất</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Albums -->
+      <section class="section gallery-section" aria-labelledby="gallery-collection-title">
+        <div class="container">
+          <h2 id="gallery-collection-title" class="gallery-sr-only" data-i18n="gallery.collectionTitle">Bộ sưu tập ảnh của trường</h2>
+
+          <div class="gallery-toolbar card">
+            <div class="gallery-search">
+              <span class="gallery-search-icon" aria-hidden="true">⌕</span>
+              <input id="gallery-search" type="search" autocomplete="off" data-i18n-placeholder="gallery.searchPlaceholder" data-i18n-aria="gallery.searchLabel" placeholder="Tìm album ảnh…" aria-label="Tìm album ảnh" />
+              <button type="button" id="gallery-search-clear" class="gallery-search-clear" data-i18n-aria="gallery.clearSearch" aria-label="Xóa tìm kiếm" hidden>✕</button>
+            </div>
+
+            <div id="gallery-filters" class="gallery-filters" role="group" data-i18n-aria="gallery.toolbarAria" aria-label="Lọc album ảnh">
+              <button type="button" class="gallery-filter active" data-filter="all" aria-pressed="true">
+                <span data-i18n="gallery.filterAll">Tất cả</span>
+                <span class="gallery-filter-count" data-count="all">30</span>
+              </button>
+              <button type="button" class="gallery-filter" data-filter="campus" aria-pressed="false">
+                <span data-i18n="gallery.filterCampus">Khuôn viên &amp; Dấu ấn</span>
+                <span class="gallery-filter-count" data-count="campus">0</span>
+              </button>
+              <button type="button" class="gallery-filter" data-filter="activities" aria-pressed="false">
+                <span data-i18n="gallery.filterActivities">Hoạt động &amp; Sự kiện</span>
+                <span class="gallery-filter-count" data-count="activities">0</span>
+              </button>
+              <button type="button" class="gallery-filter" data-filter="honors" aria-pressed="false">
+                <span data-i18n="gallery.filterHonors">Vinh danh &amp; Thành tích</span>
+                <span class="gallery-filter-count" data-count="honors">0</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="gallery-status" class="gallery-status" role="status" aria-live="polite"></p>
+
+          <div id="gallery-grid" class="gallery-grid" aria-busy="true"></div>
+
+          <div id="gallery-empty" class="gallery-empty card" hidden>
+            <span class="gallery-empty-icon" aria-hidden="true">✧</span>
+            <h2 data-i18n="gallery.emptyTitle">Không tìm thấy album phù hợp</h2>
+            <p data-i18n="gallery.emptyDesc">Thử một từ khóa khác hoặc đặt lại bộ lọc để xem toàn bộ thư viện.</p>
+            <button type="button" id="gallery-reset" class="btn btn-secondary btn-sm" data-i18n="gallery.resetFilters">Đặt lại bộ lọc</button>
+          </div>
+
+          <div id="gallery-more-wrap" class="gallery-more" hidden>
+            <button type="button" id="gallery-load-more" class="btn btn-secondary" data-i18n="gallery.loadMore">Tải thêm album</button>
+          </div>
+
+          <p class="gallery-source">
+            <span data-i18n="gallery.sourceNote">Nguồn ảnh: Thư viện ảnh chính thức của Trường THPT Phạm Hồng Thái.</span>
+            <a href="https://c3phamhongthai.edu.vn/vi/photos/" target="_blank" rel="noopener noreferrer" data-i18n="gallery.sourceLink">Mở thư viện gốc</a>
+            <span aria-hidden="true">•</span>
+            <span data-i18n="gallery.updated">Cập nhật 13-12-2026</span>
+          </p>
+
+          <noscript>
+            <p class="gallery-source">Bật JavaScript để xem thư viện ảnh tương tác. / Enable JavaScript to browse the photo gallery.</p>
+          </noscript>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <!-- Album viewer -->
+  <div id="gallery-viewer" class="gallery-modal" hidden>
+    <div class="gallery-modal-backdrop" data-viewer-close></div>
+    <div class="gallery-viewer" role="dialog" aria-modal="true" aria-labelledby="gallery-viewer-title">
+      <header class="gallery-viewer-head">
+        <div class="gallery-viewer-heading">
+          <span id="gallery-viewer-cat" class="badge badge-accent"></span>
+          <h2 id="gallery-viewer-title"></h2>
+          <p id="gallery-viewer-meta"></p>
+        </div>
+        <button type="button" id="gallery-viewer-close" class="gallery-close" data-i18n-aria="gallery.closeViewer" aria-label="Đóng album">✕</button>
+      </header>
+      <div id="gallery-viewer-body" class="gallery-viewer-body">
+        <div id="gallery-viewer-grid" class="gallery-viewer-grid"></div>
+      </div>
+      <footer class="gallery-viewer-foot">
+        <a id="gallery-viewer-source" href="https://c3phamhongthai.edu.vn/vi/photos/" target="_blank" rel="noopener noreferrer" data-i18n="gallery.sourceAlbum">Xem album gốc trên cổng trường</a>
+        <span id="gallery-viewer-hint" data-i18n="gallery.viewerHint">Chọn một ảnh để xem phóng to</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Photo lightbox -->
+  <div id="photo-lightbox" class="gallery-lightbox" hidden>
+    <div class="gallery-lightbox-backdrop" data-lightbox-close></div>
+    <div class="gallery-lightbox-inner" role="dialog" aria-modal="true" data-i18n-aria="gallery.lightboxAria" aria-label="Xem ảnh phóng to">
+      <div class="gallery-lightbox-bar">
+        <span id="gallery-photo-counter"></span>
+        <button type="button" id="gallery-lightbox-close" class="gallery-close" data-i18n-aria="gallery.closePhoto" aria-label="Đóng ảnh">✕</button>
+      </div>
+      <button type="button" id="gallery-photo-prev" class="gallery-nav gallery-nav-prev" data-i18n-aria="gallery.prevPhoto" aria-label="Ảnh trước">‹</button>
+      <figure class="gallery-photo-figure">
+        <img id="gallery-photo-img" alt="" decoding="async" referrerpolicy="no-referrer" />
+        <span id="gallery-photo-fallback" class="gallery-photo-error" hidden data-i18n="gallery.imageError">Không tải được ảnh này.</span>
+        <figcaption id="gallery-photo-caption"></figcaption>
+      </figure>
+      <button type="button" id="gallery-photo-next" class="gallery-nav gallery-nav-next" data-i18n-aria="gallery.nextPhoto" aria-label="Ảnh sau">›</button>
+    </div>
+  </div>
+
+  <!-- Scripts: shared i18n + starfield, gallery data, then the gallery module -->
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

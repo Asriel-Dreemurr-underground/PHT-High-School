@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhà trường — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="Lịch sử 50 năm, tầm nhìn – sứ mệnh, thành tích, giá trị cốt lõi và khuôn viên Trường THPT Phạm Hồng Thái (1976–2026)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Nhà trường — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="Từ Trường Trung học Trung Hoa năm 1976 đến Trường THPT Phạm Hồng Thái hôm nay — hành trình nửa thế kỷ dệt ước mơ." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="about">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <a class="page-back" href="index.html" data-i18n="common.backHome">← Về Trạm Phạm Hồng Thái</a>
+          <span class="section-eyebrow" data-i18n="page.about.eyebrow">Hồ sơ nhà trường</span>
+          <h1 class="page-title" data-i18n="page.about.title">Lịch sử, Sứ mệnh &amp; Thành tích</h1>
+          <p class="page-subtitle" data-i18n="page.about.subtitle">Từ Trường Trung học Trung Hoa năm 1976 đến Trường THPT Phạm Hồng Thái hôm nay — hành trình nửa thế kỷ dệt ước mơ tại số 1 Nguyễn Văn Ngọc.</p>
+          <div class="page-badges">
+            <span class="badge badge-accent">1976 – 2026</span>
+            <span class="badge">Đạt chuẩn Quốc gia</span>
+            <span class="badge">Trường học Hạnh phúc</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="about-story-title">
+        <div class="container">
+          <h2 id="about-story-title" class="page-sr-only" data-i18n="page.about.title">Lịch sử, Sứ mệnh &amp; Thành tích</h2>
+          <div class="about-grid">
+            <div class="card" data-reveal>
+              <h3 style="margin-bottom:1rem;" data-i18n="about.timelineTitle">Dòng thời gian 1976 – 2026</h3>
+              <div id="timeline-list" class="timeline-list"></div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;gap:1.1rem;" data-reveal>
+              <div>
+                <h3 style="margin-bottom:0.5rem;" data-i18n="about.missionTitle">Tầm nhìn &amp; Sứ mệnh</h3>
+                <p style="color:var(--text-secondary);margin:0;line-height:1.75;" data-i18n="about.missionText"></p>
+              </div>
+              <div id="achievements" class="about-achievements">
+                <h3 style="margin-bottom:0.85rem;" data-i18n="about.achievementsTitle">Thành tích</h3>
+                <ul id="achievements-list" class="achievements-list"></ul>
+              </div>
+              <div style="border-top:1px solid var(--border-subtle);padding-top:1rem;">
+                <h4 style="margin-bottom:0.5rem;" data-i18n="about.contactTitle">Liên hệ &amp; Cổng chính thức</h4>
+                <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 0.4rem;">
+                  <strong data-i18n="about.addressLabel">Địa chỉ:</strong>
+                  <span data-i18n="about.addressVal">Số 1 phố Nguyễn Văn Ngọc, phường Giảng Võ, Hà Nội</span>
+                </p>
+                <p style="font-size:0.9rem;margin:0 0 0.35rem;">
+                  <strong data-i18n="about.portalLabel">Cổng trường gốc:</strong>
+                  <a href="https://c3phamhongthai.edu.vn/vi/" target="_blank" rel="noopener noreferrer">c3phamhongthai.edu.vn/vi/</a>
+                </p>
+                <p style="font-size:0.9rem;margin:0;">
+                  <strong data-i18n="about.tkbLabel">Nguồn TKB gốc:</strong>
+                  <a href="https://c3phamhongthai.edu.vn/uploads/schedule/index.html" target="_blank" rel="noopener noreferrer">c3phamhongthai.edu.vn/uploads/schedule/index.html</a>
+                </p>
+                <p style="font-size:0.9rem;margin:0.55rem 0 0;">
+                  <a href="visit.html" data-i18n="about.visitLink">Xem bản đồ &amp; đồng hồ trường →</a>
+                </p>
+                <p style="font-size:0.9rem;margin:0.35rem 0 0;">
+                  <a href="gallery.html" data-i18n="about.galleryLink">Khám phá thư viện ảnh “Diện mạo PHT” →</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:1rem;" data-reveal>
+            <h3 style="margin-bottom:0.4rem;" data-i18n="about.campusTitle">Sơ đồ Khuôn viên Tương tác</h3>
+            <div id="campus-zones" class="campus-grid"></div>
+            <div id="campus-zone-detail" style="padding:0.85rem 1rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-subtle);"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.about.historyTitle">Dòng chảy lịch sử</h2>
+            <p data-i18n="page.about.historyText">Tiền thân là Trường Trung học Trung Hoa ở số 67 Phó Đức Chính, Hà Nội. Năm 1976, theo quyết định của UBND Thành phố Hà Nội, trường chính thức mang tên nhà cách mạng – liệt sĩ Phạm Hồng Thái.</p>
+          </div>
+
+          <div class="content-grid">
+            <article class="content-card" data-reveal>
+              <h3 data-i18n="page.about.valuesTitle">Giá trị cốt lõi</h3>
+              <p data-i18n="about.missionText"></p>
+              <div class="value-grid">
+                <span class="value-chip" data-i18n="page.about.value1">Yêu thương</span>
+                <span class="value-chip" data-i18n="page.about.value2">Tôn trọng</span>
+                <span class="value-chip" data-i18n="page.about.value3">An toàn</span>
+                <span class="value-chip" data-i18n="page.about.value4">Thấu hiểu</span>
+                <span class="value-chip" data-i18n="page.about.value5">Nâng cao giá trị</span>
+              </div>
+            </article>
+
+            <article class="content-card" data-reveal>
+              <h3 data-i18n="page.about.facilitiesTitle">Cơ sở vật chất</h3>
+              <ul>
+                <li data-i18n="page.about.facility1">Khuôn viên hơn 10.000 m²</li>
+                <li data-i18n="page.about.facility2">05 phòng học bộ môn</li>
+                <li data-i18n="page.about.facility3">82 máy tính tại phòng Tin học</li>
+                <li data-i18n="page.about.facility4">23 máy chiếu và hệ thống âm thanh lớp học</li>
+                <li data-i18n="page.about.facility5">Thư viện, phòng Đoàn Đội và phòng luyện tập thể chất</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="anniversary-card" data-reveal>
+            <h3 data-i18n="page.about.anniversaryTitle">50 năm • Tự hào truyền thống – Vươn tầm cao mới</h3>
+            <p data-i18n="page.about.anniversaryText">Lễ kỷ niệm 50 năm thành lập (1976–2026) là dấu mốc được Nhà trường vinh dự nhận Bằng khen của Bộ Giáo dục và Đào tạo.</p>
+            <p style="margin:0.7rem 0 0;">
+              <a class="btn btn-ghost btn-sm" href="https://online.fliphtml5.com/celkj/lryv/" target="_blank" rel="noopener noreferrer" data-i18n="page.about.yearbook">Kỷ yếu điện tử 50 năm</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.about.photoTitle">Khuôn viên &amp; dấu ấn</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="about" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <div id="pht-auth-slot"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/data/schoolData.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

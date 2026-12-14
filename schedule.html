@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thời khóa biểu — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="Tra cứu Thời khóa biểu HK1 2026–2027 của Trường THPT Phạm Hồng Thái theo lớp học hoặc giáo viên, kèm chú giải 23 mã môn." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Thời khóa biểu — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="53 lớp, 26 buổi sáng và 27 buổi chiều — tra cứu lịch học trực tuyến theo lớp hoặc giáo viên." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="schedule">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <a class="page-back" href="index.html" data-i18n="common.backHome">← Về Trạm Phạm Hồng Thái</a>
+          <span class="section-eyebrow" data-i18n="page.schedule.eyebrow">Dữ liệu thực tế HK1 2026–2027</span>
+          <h1 class="page-title" data-i18n="page.schedule.title">Tra cứu Thời khóa biểu trực tuyến</h1>
+          <p class="page-subtitle" data-i18n="page.schedule.subtitle">Chọn lớp hoặc nhập tên giáo viên để xem lịch học theo từng buổi. Dữ liệu được lấy từ cổng thời khóa biểu chính thức của Nhà trường.</p>
+          <div class="page-badges">
+            <span class="badge badge-accent">HK1 2026–2027</span>
+            <span class="badge">53 lớp</span>
+            <span class="badge">23 mã môn</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule" class="section" aria-labelledby="schedule-section-title">
+        <div class="container">
+          <h2 id="schedule-section-title" class="page-sr-only" data-i18n="page.schedule.title">Tra cứu Thời khóa biểu trực tuyến</h2>
+          <div class="card" data-reveal>
+            <div class="schedule-controls">
+              <div class="field-group">
+                <label class="field-label" for="schedule-mode-select" data-i18n="schedule.modeLabel">Kiểu tra cứu</label>
+                <select id="schedule-mode-select" class="input-control">
+                  <option value="class" data-i18n="schedule.modeClass">Theo Lớp học</option>
+                  <option value="teacher" data-i18n="schedule.modeTeacher">Theo Giáo viên</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="schedule-session-select" data-i18n="schedule.sessionLabel">Buổi học</label>
+                <select id="schedule-session-select" class="input-control">
+                  <option value="all" data-i18n="schedule.sessionAll">Tất cả (Sáng &amp; Chiều)</option>
+                  <option value="morning" data-i18n="schedule.sessionMorning">Buổi sáng (26 lớp)</option>
+                  <option value="afternoon" data-i18n="schedule.sessionAfternoon">Buổi chiều (27 lớp)</option>
+                </select>
+              </div>
+              <div id="schedule-class-group" class="field-group">
+                <label class="field-label" for="schedule-class-select" data-i18n="schedule.classLabel">Chọn lớp</label>
+                <select id="schedule-class-select" class="input-control"></select>
+              </div>
+              <div id="schedule-teacher-group" class="field-group" style="display:none;">
+                <label class="field-label" for="schedule-teacher-input" data-i18n="schedule.teacherLabel">Chọn hoặc nhập tên giáo viên</label>
+                <input id="schedule-teacher-input" list="schedule-teacher-list" class="input-control" data-i18n-placeholder="schedule.teacherPlaceholder" placeholder="VD: Hải Anh, Quyên..." />
+                <datalist id="schedule-teacher-list"></datalist>
+              </div>
+            </div>
+
+            <div id="schedule-active-meta" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;"></div>
+
+            <div class="table-wrap">
+              <table class="tkb-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="schedule.periodCol">Tiết</th>
+                    <th data-i18n="schedule.day2">Thứ 2</th>
+                    <th data-i18n="schedule.day3">Thứ 3</th>
+                    <th data-i18n="schedule.day4">Thứ 4</th>
+                    <th data-i18n="schedule.day5">Thứ 5</th>
+                    <th data-i18n="schedule.day6">Thứ 6</th>
+                    <th data-i18n="schedule.day7">Thứ 7</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="subject-legend">
+              <strong class="subject-legend-title" data-i18n="schedule.subjectLegendTitle">Chú giải mã môn (23 môn)</strong>
+              <div id="subject-legend-grid" class="subject-legend-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.schedule.overviewTitle">Nhịp học của Trạm</h2>
+            <p data-i18n="page.schedule.overviewText">53 tập thể lớp được chia thành 26 lớp buổi sáng và 27 lớp buổi chiều, với 23 mã môn được chú giải ngay bên dưới bảng tra cứu.</p>
+          </div>
+          <div class="fact-grid" data-reveal>
+            <div class="fact-chip"><strong data-count-up="53">53</strong><span data-i18n="page.schedule.fact1">53 lớp</span></div>
+            <div class="fact-chip"><strong>26 / 27</strong><span data-i18n="page.schedule.fact2">26 sáng / 27 chiều</span></div>
+            <div class="fact-chip"><strong data-count-up="23">23</strong><span data-i18n="page.schedule.fact3">23 mã môn</span></div>
+          </div>
+          <p style="margin:1rem 0 0;" data-reveal>
+            <a class="btn btn-ghost btn-sm" href="https://c3phamhongthai.edu.vn/uploads/schedule/index.html" target="_blank" rel="noopener noreferrer" data-i18n="common.onOfficialSite">Xem trên cổng trường</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.schedule.photoTitle">Nhịp học qua ảnh</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="schedule" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <div id="pht-auth-slot"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/data/schoolData.js"></script>
+  <script src="js/data/scheduleData.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

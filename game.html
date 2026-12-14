@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trò chơi Tinh hà — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="Trò chơi lật thẻ ghép cặp thiên thể của Trường THPT Phạm Hồng Thái — thẻ trò chơi độc lập trong Cổng Thông Tin Vũ trụ, dùng chung giao diện, theme và song ngữ VI/EN." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Trò chơi Tinh hà — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="Lật thẻ, ghép biểu tượng thiên thể với tên gọi và chinh phục quỹ đạo ghi nhớ cùng Cổng Vũ trụ PHT." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="game">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <!-- Game hero -->
+      <section class="game-hero">
+        <div class="container">
+          <a class="game-back" href="index.html">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="game.back">Về Trạm Phạm Hồng Thái</span>
+          </a>
+
+          <div class="game-hero-grid">
+            <div class="game-intro">
+              <span class="section-eyebrow" data-i18n="game.eyebrow">Trò chơi tinh hà</span>
+              <h1 class="hero-title game-title">
+                <span class="game-title-lead" data-i18n="game.titleLead">Lật thẻ</span>
+                <span class="gradient-text" data-i18n="game.titleHighlight">Ghép cặp Tinh hà</span>
+              </h1>
+              <p class="hero-desc" data-i18n="game.subtitle">
+                Một thẻ trò chơi độc lập nhưng vẫn nằm trong hệ thống Cổng Vũ trụ PHT: lật từng cặp thẻ để nối biểu tượng thiên thể với tên gọi tương ứng.
+              </p>
+
+              <div class="game-howto">
+                <h2 class="game-howto-title" data-i18n="game.howToTitle">Cách chơi</h2>
+                <ul class="game-howto-list">
+                  <li><span class="game-step" aria-hidden="true">1</span><span data-i18n="game.howTo1">Lật hai thẻ bất kỳ.</span></li>
+                  <li><span class="game-step" aria-hidden="true">2</span><span data-i18n="game.howTo2">Ghép biểu tượng với tên gọi tương ứng.</span></li>
+                  <li><span class="game-step" aria-hidden="true">3</span><span data-i18n="game.howTo3">Hoàn thành với ít lượt và thời gian ngắn nhất.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <aside class="card game-stats" aria-labelledby="game-stats-title">
+              <span class="badge badge-accent" data-i18n="game.sideEyebrow">Thẻ trò chơi độc lập</span>
+              <h2 id="game-stats-title" class="game-stats-title" data-i18n="game.sideTitle">Quỹ đạo ghi nhớ</h2>
+              <div class="game-stats-grid">
+                <div class="game-stat">
+                  <span class="game-stat-label" data-i18n="game.moves">Lượt lật</span>
+                  <span id="game-moves" class="game-stat-value">0</span>
+                </div>
+                <div class="game-stat">
+                  <span class="game-stat-label" data-i18n="game.time">Thời gian</span>
+                  <span id="game-time" class="game-stat-value game-stat-time">00:00</span>
+                </div>
+                <div class="game-stat game-stat-wide">
+                  <span class="game-stat-label" data-i18n="game.best">Kỷ lục</span>
+                  <span id="game-best" class="game-stat-value game-stat-value-sm">—</span>
+                </div>
+              </div>
+              <p class="game-record-note" data-i18n="game.recordNote">Kỷ lục được lưu trên trình duyệt của bạn.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game board -->
+      <section class="section game-section" aria-labelledby="game-board-title">
+        <div class="container">
+          <div class="game-shell card">
+            <div class="game-toolbar">
+              <div class="game-levels" role="group" data-i18n-aria="game.levelAria" aria-label="Chọn độ khó trò chơi">
+                <button type="button" class="game-level-btn active" data-level="easy" aria-pressed="true" data-i18n="game.levelEasy">Dễ · 4 cặp</button>
+                <button type="button" class="game-level-btn" data-level="medium" aria-pressed="false" data-i18n="game.levelMedium">Vừa · 6 cặp</button>
+                <button type="button" class="game-level-btn" data-level="hard" aria-pressed="false" data-i18n="game.levelHard">Khó · 8 cặp</button>
+              </div>
+              <button type="button" id="game-restart" class="btn btn-secondary btn-sm" data-i18n="game.restart">Chơi lại</button>
+            </div>
+
+            <h2 id="game-board-title" class="game-sr-only" data-i18n="game.boardAria">Bàn chơi ghép cặp thiên thể</h2>
+            <div id="game-board" class="game-board" role="group" data-i18n-aria="game.boardAria" aria-label="Bàn chơi ghép cặp thiên thể"></div>
+
+            <p id="game-status" class="game-status" role="status" aria-live="polite" data-i18n="game.statusStart">Chọn hai thẻ để bắt đầu hành trình.</p>
+            <p class="game-footer-hint" data-i18n="game.footerHint">Trò chơi tách riêng thành một thẻ độc lập, dùng chung header, theme và i18n của Cổng Vũ trụ.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.game.photoTitle">Góc nhỏ để thư giãn</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="game" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <!-- Win overlay (outside the frosted shell so position: fixed targets the viewport) -->
+  <div id="game-win" class="game-win" hidden>
+    <div class="game-win-card" role="dialog" aria-modal="true" aria-labelledby="game-win-title">
+      <div id="game-confetti" class="game-confetti" aria-hidden="true"></div>
+      <span id="game-win-record" class="game-win-badge" hidden data-i18n="game.winRecord">Kỷ lục mới!</span>
+      <h3 id="game-win-title" class="game-win-title" data-i18n="game.winTitle">Quỹ đạo hoàn hảo!</h3>
+      <p id="game-win-desc" class="game-win-desc"></p>
+      <div class="game-win-stats">
+        <div>
+          <span class="game-win-label" data-i18n="game.moves">Lượt lật</span>
+          <strong id="game-win-moves" class="game-win-value">0</strong>
+        </div>
+        <div>
+          <span class="game-win-label" data-i18n="game.time">Thời gian</span>
+          <strong id="game-win-time" class="game-win-value">00:00</strong>
+        </div>
+      </div>
+      <div class="game-win-actions">
+        <button type="button" id="game-play-again" class="btn btn-primary btn-sm" data-i18n="game.playAgain">Chơi ván mới</button>
+        <button type="button" id="game-close-win" class="btn btn-ghost btn-sm" data-i18n="game.closeWin">Xem lại bàn thẻ</button>
+      </div>
+      <a class="game-win-home" href="index.html" data-i18n="game.toHome">Về trang chủ</a>
+    </div>
+  </div>
+
+  <!-- Scripts: shared i18n + starfield, then the standalone game module -->
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

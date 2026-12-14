@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="deep-space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Câu lạc bộ — THPT Phạm Hồng Thái</title>
+  <meta name="description" content="16 câu lạc bộ của Trường THPT Phạm Hồng Thái: thể thao, văn hóa, STEM, nghệ thuật và đời sống học sinh sôi động quanh năm." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THPT Phạm Hồng Thái" />
+  <meta property="og:title" content="Câu lạc bộ — THPT Phạm Hồng Thái" />
+  <meta property="og:description" content="Từ bóng đá đến Robocon, tìm chòm sao thuộc về bạn tại Trạm PHT." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="clubs">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="pht-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <a class="page-back" href="index.html" data-i18n="common.backHome">← Về Trạm Phạm Hồng Thái</a>
+          <span class="section-eyebrow" data-i18n="page.clubs.eyebrow">Đời sống học sinh</span>
+          <h1 class="page-title" data-i18n="page.clubs.title">16 Câu lạc bộ Phạm Hồng Thái</h1>
+          <p class="page-subtitle" data-i18n="page.clubs.subtitle">Dù bạn thích sân cỏ, sàn nhảy, con chip hay trang viết, luôn có một chòm sao dành cho bạn tại Trạm PHT.</p>
+          <div class="page-badges">
+            <span class="badge badge-accent">16 CLB</span>
+            <span class="badge">4 nhóm chủ đề</span>
+            <span class="badge">Hoạt động quanh năm</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="clubs" class="section" aria-labelledby="clubs-section-title">
+        <div class="container">
+          <h2 id="clubs-section-title" class="page-sr-only" data-i18n="page.clubs.title">16 Câu lạc bộ Phạm Hồng Thái</h2>
+          <div class="clubs-toolbar">
+            <div class="constellation-pills" style="margin-bottom:0;">
+              <button type="button" class="pill-btn active" data-club-cat="all" data-i18n="clubs.filterAll">Tất cả</button>
+              <button type="button" class="pill-btn" data-club-cat="sports" data-i18n="clubs.filterSports">Thể thao</button>
+              <button type="button" class="pill-btn" data-club-cat="culture" data-i18n="clubs.filterCulture">Văn hóa - Xã hội</button>
+              <button type="button" class="pill-btn" data-club-cat="stem" data-i18n="clubs.filterStem">STEM &amp; Học thuật</button>
+              <button type="button" class="pill-btn" data-club-cat="arts" data-i18n="clubs.filterArts">Năng khiếu &amp; Nghệ thuật</button>
+            </div>
+            <input id="club-search-input" type="search" class="input-control" data-i18n-placeholder="clubs.searchPlaceholder" placeholder="Tìm kiếm tên CLB hoặc hoạt động..." />
+          </div>
+
+          <div id="clubs-grid" class="clubs-grid"></div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="content-grid">
+            <article class="content-card" data-reveal>
+              <h3 data-i18n="page.clubs.lifeTitle">Sôi động quanh năm</h3>
+              <p data-i18n="page.clubs.lifeText">Các CLB Bóng đá, Cầu lông, PHT’s stories, Tình nguyện, Thư viện, Humans of PHT, Nhảy K’start, Mỹ thuật, P’iz Crew, PHT Art Crew và Robocon cùng nhau tạo nên nhịp sống PHT.</p>
+            </article>
+            <article class="content-card" data-reveal>
+              <h3 data-i18n="page.clubs.eventsTitle">Những điểm hẹn thường niên</h3>
+              <ul class="notice-list">
+                <li data-i18n="page.clubs.event1">Ngày hội Tuổi trẻ sáng tạo • 26/3</li>
+                <li data-i18n="page.clubs.event2">Nét đẹp Phạm Hồng Thái</li>
+                <li data-i18n="page.clubs.event3">Prom K12 – Đêm tinh hà</li>
+                <li data-i18n="page.clubs.event4">Tham quan, dã ngoại và hoạt động tình nguyện</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-strip-section">
+        <div class="container">
+          <div class="page-section-head" data-reveal>
+            <h2 data-i18n="page.clubs.photoTitle">CLB trong chuyển động</h2>
+            <p data-i18n="common.momentsSub">Một lát cắt của 533 bức ảnh trong thư viện Diện mạo PHT.</p>
+          </div>
+          <div class="photo-strip" data-photo-strip="clubs" data-reveal></div>
+          <p class="photo-strip-foot" data-reveal><a class="btn btn-ghost btn-sm" href="gallery.html" data-i18n="common.seeAllPhotos">Mở toàn bộ thư viện ảnh →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="pht-footer-slot"></div>
+  </div>
+
+  <div id="club-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="club-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="club-modal-title" style="margin:0;">Câu lạc bộ</h3>
+        <button type="button" id="close-club-modal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="club-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="pht-auth-slot"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/i18n/vi.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/pages.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/data/schoolData.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/galleryData.js"></script>
+  <script src="js/data/photoCuration.js"></script>
+  <script src="js/photo-strip.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
